@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What ya craving?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Progress Bar (hidden on landing screen) -->
+    <div id="progress-container" class="progress-container hidden" aria-hidden="true">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <main id="stage" class="stage">
+      <!-- SCREEN 0: Landing with Cloche (Whole page listens for click) -->
+      <section id="screen-start" class="screen active landing-screen" role="button" tabindex="0" aria-label="Tap anywhere to start">
+        <div class="landing-content">
+          <h1 class="hero-title">What ya craving?</h1>
+          <div class="cloche-btn" aria-hidden="true">
+            <svg class="cloche-svg" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Knob -->
+              <circle cx="110" cy="24" r="10" fill="#F5C469" stroke="#1E162B" stroke-width="4"/>
+              <rect x="103" y="32" width="14" height="10" rx="4" fill="#D99B38"/>
+              <!-- Dome -->
+              <path d="M26 116C26 68 63 38 110 38C157 38 194 68 194 116H26Z" fill="url(#domeGrad)" stroke="#1E162B" stroke-width="5"/>
+              <!-- Shine -->
+              <path d="M58 92C65 68 84 55 104 52" stroke="rgba(255,255,255,0.65)" stroke-width="7" stroke-linecap="round"/>
+              <!-- Tray / Platter -->
+              <rect x="10" y="114" width="200" height="18" rx="9" fill="#E6E1EB" stroke="#1E162B" stroke-width="5"/>
+              <ellipse cx="110" cy="136" rx="76" ry="8" fill="rgba(0,0,0,0.35)"/>
+              <defs>
+                <linearGradient id="domeGrad" x1="40" y1="40" x2="180" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFE09E"/>
+                  <stop offset="0.55" stop-color="#F2B14B"/>
+                  <stop offset="1" stop-color="#B87320"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <p class="tap-hint">Tap anywhere to lift the lid</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 1..N: Dynamic Question Screen (rendered by JS) -->
+      <section id="screen-question" class="screen hidden">
+        <div class="card-panel">
+          <p id="q-step" class="q-step">Question 1 of 3</p>
+          <h2 id="q-title" class="q-title"></h2>
+          <div id="q-options" class="options-grid"></div>
+          <button id="btn-back" class="ghost-btn hidden" type="button">← Back</button>
+        </div>
+      </section>
+
+      <!-- SCREEN RESULT: Winner (#1 or rerolled winner) -->
+      <section id="screen-result" class="screen hidden">
+        <!-- Winner Spotlight Card -->
+        <div id="winner-card" class="winner-card">
+          <span id="winner-badge" class="badge">Top Match</span>
+          <div id="winner-emoji" class="winner-emoji">🍜</div>
+          <h2 id="winner-name" class="winner-name"></h2>
+          <p id="winner-meta" class="winner-meta"></p>
+          <p id="winner-note" class="winner-note"></p>
+        </div>
+
+        <!-- 3-Card Reroll Arena (always left-to-right even on mobile) -->
+        <div id="reroll-arena" class="reroll-arena hidden" aria-label="Reroll options">
+          <div class="slot-card" data-slot="0">
+            <div class="slot-emoji"></div>
+            <div class="slot-name"></div>
+            <div class="slot-tag"></div>
+          </div>
+          <div class="slot-card" data-slot="1">
+            <div class="slot-emoji"></div>
+            <div class="slot-name"></div>
+            <div class="slot-tag"></div>
+          </div>
+          <div class="slot-card" data-slot="2">
+            <div class="slot-emoji"></div>
+            <div class="slot-name"></div>
+            <div class="slot-tag"></div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="result-actions">
+          <button id="btn-reroll" class="dice-btn" type="button" aria-label="Reroll with the dice">
+            <span class="dice-icon">🎲</span>
+            <span id="reroll-label">Reroll (2nd–4th)</span>
+          </button>
+          <button id="btn-restart" class="ghost-btn" type="button">Start Over</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
