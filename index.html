@@ -3,31 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What ya craving?</title>
+  <title>Savor Your Picks</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Progress Bar (hidden on landing screen) -->
+    <!-- Top Progress Bar -->
     <div id="progress-container" class="progress-container hidden" aria-hidden="true">
       <div id="progress-bar" class="progress-bar"></div>
     </div>
 
     <main id="stage" class="stage">
-      <!-- SCREEN 0: Landing with Cloche (Whole page listens for click) -->
+      <!-- SCREEN 0: Landing with Grand Cloche -->
       <section id="screen-start" class="screen active landing-screen" role="button" tabindex="0" aria-label="Tap anywhere to start">
         <div class="landing-content">
-          <h1 class="hero-title">What ya craving?</h1>
-          <div class="cloche-btn" aria-hidden="true">
+          <span class="halal-pill">100% Halal Craving Picker • Punggol</span>
+          <h1 class="hero-title">Savor Your Picks</h1>
+          <div id="landing-cloche" class="cloche-btn" aria-hidden="true">
             <svg class="cloche-svg" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Knob -->
-              <circle cx="110" cy="24" r="10" fill="#F5C469" stroke="#1E162B" stroke-width="4"/>
-              <rect x="103" y="32" width="14" height="10" rx="4" fill="#D99B38"/>
-              <!-- Dome -->
-              <path d="M26 116C26 68 63 38 110 38C157 38 194 68 194 116H26Z" fill="url(#domeGrad)" stroke="#1E162B" stroke-width="5"/>
-              <!-- Shine -->
-              <path d="M58 92C65 68 84 55 104 52" stroke="rgba(255,255,255,0.65)" stroke-width="7" stroke-linecap="round"/>
-              <!-- Tray / Platter -->
+              <g class="cloche-lid">
+                <circle cx="110" cy="24" r="10" fill="#F5C469" stroke="#1E162B" stroke-width="4"/>
+                <rect x="103" y="32" width="14" height="10" rx="4" fill="#D99B38"/>
+                <path d="M26 116C26 68 63 38 110 38C157 38 194 68 194 116H26Z" fill="url(#domeGrad)" stroke="#1E162B" stroke-width="5"/>
+                <path d="M58 92C65 68 84 55 104 52" stroke="rgba(255,255,255,0.65)" stroke-width="7" stroke-linecap="round"/>
+              </g>
               <rect x="10" y="114" width="200" height="18" rx="9" fill="#E6E1EB" stroke="#1E162B" stroke-width="5"/>
               <ellipse cx="110" cy="136" rx="76" ry="8" fill="rgba(0,0,0,0.35)"/>
               <defs>
@@ -39,32 +38,181 @@
               </defs>
             </svg>
           </div>
-          <p class="tap-hint">Tap anywhere to lift the lid</p>
+          <p class="tap-hint">Tap anywhere to enter</p>
         </div>
       </section>
 
-      <!-- SCREEN 1..N: Dynamic Question Screen (rendered by JS) -->
+      <!-- SCREEN 1: Savor Your Picks (Categories: Snacks, Meal, Drinks) -->
+      <section id="screen-category" class="screen hidden">
+        <div class="card-panel">
+          <p class="q-step">Savor Your Picks</p>
+          <h2 class="q-title">What are we picking today?</h2>
+          <div class="options-grid cat-grid">
+            <button class="option-btn" data-cat="meal" type="button">
+              <span class="option-emoji">🍽️</span>
+              <span>Meal</span>
+              <small class="opt-sub">Main craving quiz</small>
+            </button>
+            <button class="option-btn" data-cat="snack" type="button">
+              <span class="option-emoji">🍟</span>
+              <span>Snacks</span>
+              <small class="opt-sub">Sides & desserts</small>
+            </button>
+            <button class="option-btn" data-cat="drink" type="button">
+              <span class="option-emoji">🧋</span>
+              <span>Drinks</span>
+              <small class="opt-sub">Coming soon</small>
+            </button>
+          </div>
+          <div class="panel-footer">
+            <button id="btn-cat-random" class="ghost-btn" type="button">⚡ Pure Random</button>
+            <button id="btn-cat-shell" class="ghost-btn" type="button">🎩 Cloche Shuffle Game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Dynamic Separate Step / Yes-No Question Page -->
       <section id="screen-question" class="screen hidden">
         <div class="card-panel">
-          <p id="q-step" class="q-step">Question 1 of 3</p>
+          <p id="q-step" class="q-step">Step</p>
           <h2 id="q-title" class="q-title"></h2>
+          <p id="q-subtitle" class="q-subtitle"></p>
           <div id="q-options" class="options-grid"></div>
-          <button id="btn-back" class="ghost-btn hidden" type="button">← Back</button>
+          <div class="panel-footer">
+            <button id="btn-back" class="ghost-btn" type="button">← Back</button>
+            <button id="btn-instant-random" class="ghost-btn" type="button">⚡ Randomize Now</button>
+          </div>
         </div>
       </section>
 
-      <!-- SCREEN RESULT: Winner (#1 or rerolled winner) -->
+      <!-- SCREEN 3: Cloche Shuffle / Card Trick Game -->
+      <section id="screen-shell" class="screen hidden">
+        <div class="card-panel shell-panel">
+          <p id="shell-status" class="q-step">Memorize the 3 dishes!</p>
+          <h2 id="shell-heading" class="q-title">Watch closely before the cloches drop...</h2>
+          <div id="shell-stage" class="shell-stage">
+            <div class="shell-cup" data-cup="0">
+              <div class="cup-dish">
+                <span class="cup-emoji"></span>
+                <span class="cup-name"></span>
+                <span class="cup-price"></span>
+              </div>
+              <div class="cup-dome">
+                <svg viewBox="0 0 140 100" fill="none">
+                  <circle cx="70" cy="14" r="7" fill="#F5C469"/>
+                  <path d="M14 82C14 46 39 24 70 24C101 24 126 46 126 82H14Z" fill="url(#cupGrad1)" stroke="#1E162B" stroke-width="4"/>
+                  <rect x="6" y="80" width="128" height="12" rx="6" fill="#E6E1EB" stroke="#1E162B" stroke-width="3"/>
+                  <defs>
+                    <linearGradient id="cupGrad1" x1="20" y1="24" x2="120" y2="85" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFE09E"/>
+                      <stop offset="0.6" stop-color="#F2B14B"/>
+                      <stop offset="1" stop-color="#B87320"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="shell-cup" data-cup="1">
+              <div class="cup-dish">
+                <span class="cup-emoji"></span>
+                <span class="cup-name"></span>
+                <span class="cup-price"></span>
+              </div>
+              <div class="cup-dome">
+                <svg viewBox="0 0 140 100" fill="none">
+                  <circle cx="70" cy="14" r="7" fill="#F5C469"/>
+                  <path d="M14 82C14 46 39 24 70 24C101 24 126 46 126 82H14Z" fill="url(#cupGrad2)" stroke="#1E162B" stroke-width="4"/>
+                  <rect x="6" y="80" width="128" height="12" rx="6" fill="#E6E1EB" stroke="#1E162B" stroke-width="3"/>
+                  <defs>
+                    <linearGradient id="cupGrad2" x1="20" y1="24" x2="120" y2="85" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFE09E"/>
+                      <stop offset="0.6" stop-color="#F2B14B"/>
+                      <stop offset="1" stop-color="#B87320"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="shell-cup" data-cup="2">
+              <div class="cup-dish">
+                <span class="cup-emoji"></span>
+                <span class="cup-name"></span>
+                <span class="cup-price"></span>
+              </div>
+              <div class="cup-dome">
+                <svg viewBox="0 0 140 100" fill="none">
+                  <circle cx="70" cy="14" r="7" fill="#F5C469"/>
+                  <path d="M14 82C14 46 39 24 70 24C101 24 126 46 126 82H14Z" fill="url(#cupGrad3)" stroke="#1E162B" stroke-width="4"/>
+                  <rect x="6" y="80" width="128" height="12" rx="6" fill="#E6E1EB" stroke="#1E162B" stroke-width="3"/>
+                  <defs>
+                    <linearGradient id="cupGrad3" x1="20" y1="24" x2="120" y2="85" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFE09E"/>
+                      <stop offset="0.6" stop-color="#F2B14B"/>
+                      <stop offset="1" stop-color="#B87320"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-shell-shuffle" class="dice-btn" type="button">🎩 Cover & Shuffle</button>
+            <button id="btn-shell-new" class="ghost-btn" type="button">🔄 Deal 3 New</button>
+            <button id="btn-shell-back" class="ghost-btn" type="button">← Categories</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Grand Reveal Cloche + Result Card -->
       <section id="screen-result" class="screen hidden">
-        <!-- Winner Spotlight Card -->
-        <div id="winner-card" class="winner-card">
-          <span id="winner-badge" class="badge">Top Match</span>
-          <div id="winner-emoji" class="winner-emoji">🍜</div>
-          <h2 id="winner-name" class="winner-name"></h2>
-          <p id="winner-meta" class="winner-meta"></p>
-          <p id="winner-note" class="winner-note"></p>
+        <!-- Grand Forward-Panning Cloche Reveal Overlay -->
+        <div id="serving-reveal" class="serving-reveal hidden">
+          <div class="serving-cloche-wrap">
+            <svg class="serving-dome" viewBox="0 0 220 130" fill="none">
+              <circle cx="110" cy="20" r="10" fill="#F5C469" stroke="#1E162B" stroke-width="4"/>
+              <path d="M26 112C26 64 63 34 110 34C157 34 194 64 194 112H26Z" fill="url(#serveGrad)" stroke="#1E162B" stroke-width="5"/>
+              <defs>
+                <linearGradient id="serveGrad" x1="40" y1="34" x2="180" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFE09E"/>
+                  <stop offset="0.55" stop-color="#F2B14B"/>
+                  <stop offset="1" stop-color="#B87320"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div id="serving-item-pop" class="serving-item-pop">
+              <img id="serving-img" class="serving-img hidden" alt="" />
+              <span id="serving-emoji">🍔</span>
+            </div>
+          </div>
         </div>
 
-        <!-- 3-Card Reroll Arena (always left-to-right even on mobile) -->
+        <!-- Winner Spotlight Card -->
+        <div id="winner-card" class="winner-card">
+          <div class="winner-top-row">
+            <span id="winner-badge" class="badge">Grand Reveal</span>
+            <span id="winner-price" class="price-pill">~S$8.50</span>
+          </div>
+
+          <div class="winner-media-wrap">
+            <img id="winner-img" class="winner-img hidden" alt="" />
+            <div id="winner-emoji" class="winner-emoji">🍜</div>
+          </div>
+
+          <div class="winner-hero-row">
+            <div class="winner-title-block">
+              <p id="winner-store" class="winner-store">McDonald's</p>
+              <h2 id="winner-name" class="winner-name">Triple Cheeseburger</h2>
+            </div>
+            <a id="btn-grab-link" class="grab-btn" href="https://food.grab.com/sg/en/" target="_blank" rel="noopener noreferrer">
+              Grab
+            </a>
+          </div>
+
+          <p id="winner-desc" class="winner-desc"></p>
+          <div id="winner-deal" class="deal-box"></div>
+        </div>
+
+        <!-- 3-Card Reroll Arena (Left-to-Right even on small screens) -->
         <div id="reroll-arena" class="reroll-arena hidden" aria-label="Reroll options">
           <div class="slot-card" data-slot="0">
             <div class="slot-emoji"></div>
@@ -85,10 +233,11 @@
 
         <!-- Controls -->
         <div class="result-actions">
-          <button id="btn-reroll" class="dice-btn" type="button" aria-label="Reroll with the dice">
+          <button id="btn-reroll" class="dice-btn" type="button">
             <span class="dice-icon">🎲</span>
-            <span id="reroll-label">Reroll (2nd–4th)</span>
+            <span id="reroll-label">Reroll (3 Options)</span>
           </button>
+          <button id="btn-to-shell" class="ghost-btn" type="button">🎩 Cloche Shuffle</button>
           <button id="btn-restart" class="ghost-btn" type="button">Start Over</button>
         </div>
       </section>
