@@ -20,7 +20,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100dvh;
   background: radial-gradient(circle at top, #281c40 0%, var(--bg) 65%);
@@ -151,8 +152,14 @@ html, body {
 }
 
 @keyframes clochePanForward {
-  0% { transform: scale(1) translateY(0); opacity: 1; }
-  100% { transform: scale(2.1) translateY(20px); opacity: 0; }
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.1) translateY(20px);
+    opacity: 0;
+  }
 }
 
 .tap-hint {
@@ -162,18 +169,23 @@ html, body {
 }
 
 @keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 /* Panels */
 .card-panel {
   width: 100%;
-  max-width: 620px;
+  max-width: 640px;
   background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
-  padding: clamp(20px, 4vw, 32px);
+  padding: clamp(22px, 4vw, 34px);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
   text-align: center;
 }
@@ -184,30 +196,51 @@ html, body {
   letter-spacing: 0.08em;
   color: var(--accent);
   font-weight: 700;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.6rem;
 }
 
 .q-title {
   font-size: clamp(1.3rem, 4.2vw, 1.85rem);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
   line-height: 1.25;
 }
 
 .q-subtitle {
   color: var(--muted);
   font-size: 0.92rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.85rem;
+  line-height: 1.45;
   min-height: 1.2em;
 }
 
 .options-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .options-grid.yesno-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 3 Tall Side-by-Side Rectangle Cards for Savor Your Picks (Meal / Snacks / Drinks) */
+.options-grid.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  margin-top: 1.25rem;
+}
+
+.options-grid.cat-grid .option-btn {
+  min-height: clamp(140px, 24vw, 210px);
+  justify-content: center;
+  padding: 18px 10px;
+  border-radius: 16px;
+}
+
+.options-grid.cat-grid .option-emoji {
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  margin-bottom: 6px;
 }
 
 .option-btn {
@@ -247,7 +280,7 @@ html, body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 /* Grand Reveal: Cloche Pans Forward Toward Viewer & Lifts Off */
@@ -274,9 +307,18 @@ html, body {
 }
 
 @keyframes panForwardStage {
-  0% { transform: scale(0.55) translateY(30px); opacity: 0.4; }
-  45% { transform: scale(1.18) translateY(0); opacity: 1; }
-  100% { transform: scale(1.42) translateY(-6px); opacity: 1; }
+  0% {
+    transform: scale(0.55) translateY(30px);
+    opacity: 0.4;
+  }
+  45% {
+    transform: scale(1.18) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.42) translateY(-6px);
+    opacity: 1;
+  }
 }
 
 .serving-dome {
@@ -287,13 +329,27 @@ html, body {
 }
 
 @keyframes liftDomeGrand {
-  0%, 35% { transform: translateY(0) rotate(0deg); opacity: 1; }
-  75% { transform: translateY(-95px) rotate(-14deg); opacity: 0.9; }
-  100% { transform: translateY(-165px) rotate(-22deg); opacity: 0; }
+  0%,
+  35% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-95px) rotate(-14deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-165px) rotate(-22deg);
+    opacity: 0;
+  }
 }
 
 .serving-item-pop {
   z-index: 1;
+  width: 155px;
+  height: 155px;
+  border-radius: 20px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -301,12 +357,16 @@ html, body {
 }
 
 .serving-img {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 20px;
+  width: 100%;
+  height: 100%;
+  max-width: 155px;
+  max-height: 155px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
   border: 3px solid var(--accent);
   box-shadow: 0 0 36px var(--accent-glow);
+  padding: 6px;
 }
 
 #serving-emoji {
@@ -314,9 +374,19 @@ html, body {
 }
 
 @keyframes popItemGrand {
-  0%, 30% { transform: scale(0.45); opacity: 0; }
-  65% { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1.22); opacity: 1; }
+  0%,
+  30% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
 }
 
 /* Winner Card & Image Support */
@@ -333,6 +403,7 @@ html, body {
   padding: clamp(18px, 4vw, 28px);
   box-shadow: 0 0 36px var(--accent-glow), 0 18px 40px rgba(0, 0, 0, 0.5);
   text-align: left;
+  overflow: hidden;
 }
 
 .winner-card.slide-up-in {
@@ -344,13 +415,25 @@ html, body {
 }
 
 @keyframes slideUpExpand {
-  0% { opacity: 0.3; transform: translateY(46px) scale(0.88); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% {
+    opacity: 0.3;
+    transform: translateY(46px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes slideDownShrink {
-  0% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(40px) scale(0.88); }
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.88);
+  }
 }
 
 .winner-top-row {
@@ -384,18 +467,24 @@ html, body {
 
 .winner-media-wrap {
   width: 100%;
+  height: clamp(180px, 34vw, 250px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin-bottom: 14px;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
 .winner-img {
   width: 100%;
-  max-height: 220px;
-  object-fit: cover;
-  border-radius: 14px;
-  border: 1px solid var(--panel-border);
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .winner-emoji {
@@ -561,9 +650,18 @@ html, body {
   transition: opacity 0.2s ease;
 }
 
-.cup-emoji { font-size: clamp(1.7rem, 5vw, 2.4rem); }
-.cup-name { font-size: clamp(0.72rem, 2.2vw, 0.92rem); font-weight: 700; line-height: 1.2; }
-.cup-price { font-size: clamp(0.66rem, 1.9vw, 0.78rem); color: var(--mint); }
+.cup-emoji {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+.cup-name {
+  font-size: clamp(0.72rem, 2.2vw, 0.92rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cup-price {
+  font-size: clamp(0.66rem, 1.9vw, 0.78rem);
+  color: var(--mint);
+}
 
 .cup-dome {
   position: absolute;
@@ -576,8 +674,13 @@ html, body {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
-.shell-cup.covered .cup-dome { transform: translateY(16px); opacity: 1; }
-.shell-cup.covered .cup-dish { opacity: 0; }
+.shell-cup.covered .cup-dome {
+  transform: translateY(16px);
+  opacity: 1;
+}
+.shell-cup.covered .cup-dish {
+  opacity: 0;
+}
 
 /* Buttons */
 .result-actions {
@@ -604,13 +707,25 @@ html, body {
   transition: transform 0.14s ease, opacity 0.14s ease;
 }
 
-.dice-btn:hover:not(:disabled) { transform: translateY(-2px); }
-.dice-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.dice-btn.spinning .dice-icon { display: inline-block; animation: spinDice 0.4s linear infinite; }
+.dice-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.dice-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.dice-btn.spinning .dice-icon {
+  display: inline-block;
+  animation: spinDice 0.4s linear infinite;
+}
 
 @keyframes spinDice {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ghost-btn {
@@ -625,4 +740,7 @@ html, body {
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.ghost-btn:hover { border-color: var(--text); color: var(--text); }
+.ghost-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
